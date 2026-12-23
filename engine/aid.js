@@ -38,7 +38,7 @@ const RX = {
   gradPlus: /grad(?:uate)?[\s-]*plus/,
   privateLoan: /private|alternative\s+(?:student\s+)?loan|bank\s+loan|credit[\s-]*union|sallie|navient|sofi\b|earnest|college\s*ave|nelnet\s+bank|citizens\s+bank|discover\s+(?:student|loan)|institutional\s+loan|school\s+loan|payment\s+plan\s+loan|signature\s+loan|extended\s+loan/,
   unsub: /unsub|un-sub|non[\s-]*subsidized/,
-  sub: /subsidi[sz]ed/,
+  sub: /subsidi[sz]ed|\bsubs?\b/,
   federalLoan: /direct\s+loan|stafford|federal\s+(?:direct\s+)?(?:student\s+)?loan|fed\s+direct|dl\s+(?:sub|unsub)|\bfdl\b|perkins/,
   workStudy: /work[\s-]*study|\bfws\b|\bcws\b|student\s+(?:employment|job)|campus\s+(?:job|employment)|\bjob\b/,
   grant: /pell|\bseog\b|supplemental\s+educational\s+opportunity|\bgrant\b|\bgrants\b|cal\s*grant|\bmap\b\s*grant|bright\s+futures|state\s+(?:aid|award)|need[\s-]*based\s+(?:aid|award)|tuition\s+assistance|\bfsag\b|\bteach\b/,
