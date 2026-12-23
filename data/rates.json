@@ -1,0 +1,37 @@
+{
+  "source": "https://studentaid.gov/understand-aid/types/loans/interest-rates",
+  "corroboratedBy": [
+    "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-04/interest-rates-federal-direct-loans-first-disbursed-between-july-1-2026-and-june-30-2027",
+    "https://www.govinfo.gov/content/pkg/FR-2026-09-10/html/2026-18493.htm",
+    "https://studentaid.gov/understand-aid/types/loans/plus/parent"
+  ],
+  "retrieved": "2026-12-22",
+  "awardYear": "2026-27",
+  "appliesTo": "Direct Loans first disbursed on or after 2026-07-01 and before 2027-07-01",
+  "rateType": "fixed for the life of the loan",
+  "treasury10yrHighYieldPct": { "value": 4.468, "auctionDate": "2026-05-12", "verified": true },
+  "interest": {
+    "undergradSubsidized":   { "aprPct": 6.52, "addOnPct": 2.05, "maxRatePct": 8.25,  "verified": true },
+    "undergradUnsubsidized": { "aprPct": 6.52, "addOnPct": 2.05, "maxRatePct": 8.25,  "verified": true },
+    "parentPlus":            { "aprPct": 9.07, "addOnPct": 4.60, "maxRatePct": 10.50, "verified": true },
+    "gradUnsubsidized":      { "aprPct": 8.07, "addOnPct": 3.60, "maxRatePct": 9.50,  "verified": true },
+    "gradPlus":              { "aprPct": 9.07, "addOnPct": 4.60, "maxRatePct": 10.50, "verified": true }
+  },
+  "originationFeePct": {
+    "subsidized":   { "value": 1.057, "appliesTo": "first disbursed on or after 2020-10-01 and before 2027-10-01", "verified": true },
+    "unsubsidized": { "value": 1.057, "appliesTo": "first disbursed on or after 2020-10-01 and before 2027-10-01", "verified": true },
+    "parentPlus":   { "value": 4.228, "appliesTo": "first disbursed on or after 2020-10-01", "verified": true }
+  },
+  "interestWhileInSchool": {
+    "subsidized": "not charged to the borrower while enrolled at least half time (Direct Subsidized Loan)",
+    "unsubsidized": "accrues from disbursement",
+    "parentPlus": "accrues from disbursement",
+    "verified": true,
+    "note": "Engine models in-school accrual for unsubsidized and PLUS as simple interest on each year's disbursement, capitalized when repayment starts; the post-graduation grace period is not modeled."
+  },
+  "private": {
+    "defaultAprPct": 9.0,
+    "verified": false,
+    "note": "Assumption only: private loan rates vary by lender and credit. AidLens uses this placeholder unless the user supplies a rate. Not from an official page."
+  }
+}

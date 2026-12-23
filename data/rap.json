@@ -1,0 +1,59 @@
+{
+  "source": "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.209",
+  "corroboratedBy": [
+    "https://cri.studentaid.gov/content/faq/faqrap",
+    "https://www.congress.gov/crs-product/IF13075",
+    "https://www.congress.gov/crs-product/R45931"
+  ],
+  "retrieved": "2026-12-22",
+  "rap": {
+    "eligibleLoans": "Direct Subsidized, Direct Unsubsidized, Direct PLUS for graduate or professional students, and Direct Consolidation Loans that do not include a Parent PLUS Loan. Parent PLUS Loans are not eligible.",
+    "verified": true,
+    "baseBands": {
+      "note": "Annual base payment by prior-year AGI. A band applies to the whole AGI, not only the slice inside it. Boundaries follow 34 CFR 685.209: 'more than X and not more than Y'.",
+      "flatAnnualAtOrBelow": { "agi": 10000, "annualPayment": 120 },
+      "bands": [
+        { "agiOver": 10000,  "agiUpTo": 20000,  "pctOfAgi": 1 },
+        { "agiOver": 20000,  "agiUpTo": 30000,  "pctOfAgi": 2 },
+        { "agiOver": 30000,  "agiUpTo": 40000,  "pctOfAgi": 3 },
+        { "agiOver": 40000,  "agiUpTo": 50000,  "pctOfAgi": 4 },
+        { "agiOver": 50000,  "agiUpTo": 60000,  "pctOfAgi": 5 },
+        { "agiOver": 60000,  "agiUpTo": 70000,  "pctOfAgi": 6 },
+        { "agiOver": 70000,  "agiUpTo": 80000,  "pctOfAgi": 7 },
+        { "agiOver": 80000,  "agiUpTo": 90000,  "pctOfAgi": 8 },
+        { "agiOver": 90000,  "agiUpTo": 100000, "pctOfAgi": 9 },
+        { "agiOver": 100000, "agiUpTo": null,   "pctOfAgi": 10 }
+      ],
+      "verified": true
+    },
+    "monthlyFormula": "base payment / 12, minus dependentReductionMonthly per dependent, not less than minMonthly",
+    "dependentReductionMonthly": { "value": 50, "verified": true },
+    "minMonthly": { "value": 10, "verified": true },
+    "maxRepaymentYears": { "value": 30, "verified": true, "note": "Remaining balance forgiven after 30 years of qualifying payments (360 monthly payments is 30 x 12). Forgiven amounts may be taxable income per studentaid.gov." },
+    "interestSubsidy": {
+      "description": "In a month with an on-time payment that is less than the interest accrued, the unpaid interest is not charged to the borrower.",
+      "verified": true
+    },
+    "principalMatch": {
+      "description": "In a month with an on-time payment where principal falls by less than the cap, principal is reduced by the lesser of the cap or the payment made, minus the amount of the payment applied to principal.",
+      "capMonthly": 50,
+      "verified": true
+    }
+  },
+  "standardNewLoans": {
+    "name": "Tiered Standard",
+    "appliesTo": "Borrowers with at least one Direct Loan first disbursed on or after 2026-07-01. The only fixed-payment plan for these loans, including Parent PLUS.",
+    "source": "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.208",
+    "corroboratedBy": ["https://nelnet.studentaid.gov/content/tieredstandard", "https://cri.studentaid.gov/content/repaymentoptions"],
+    "tiers": [
+      { "balanceAtLeast": 0,      "balanceUnder": 25000,  "years": 10 },
+      { "balanceAtLeast": 25000,  "balanceUnder": 50000,  "years": 15 },
+      { "balanceAtLeast": 50000,  "balanceUnder": 100000, "years": 20 },
+      { "balanceAtLeast": 100000, "balanceUnder": null,   "years": 25 }
+    ],
+    "minMonthly": 50,
+    "balanceBasis": "total Direct Loan principal balance when entering repayment",
+    "forgiveness": "none",
+    "verified": true
+  }
+}
