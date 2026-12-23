@@ -86,13 +86,15 @@ const fosSource = {
   filter: 'CREDLEV == 3 (Bachelor\'s Degree) and at least one of EARN_MDN_1YR, EARN_MDN_4YR is a number (PS/NULL dropped)',
   columns: {
     unitid: 'UNITID', cip4: 'CIPCODE', title: 'CIPDESC (trailing period removed)', credlev: 'CREDLEV',
-    earn1yr: 'EARN_MDN_1YR (median earnings, 1 year after completion)',
-    earn4yr: 'EARN_MDN_4YR (median earnings, 4 years after completion)',
-    debtMedian: 'DEBT_ALL_STGP_EVAL_MDN (median Stafford + Grad PLUS debt of completers)',
+    earn1yr: 'EARN_MDN_1YR (median earnings of graduates working and not enrolled 1 year after completing)',
+    earn4yr: 'EARN_MDN_4YR (median earnings of graduates working and not enrolled 4 years after completing)',
+    debtMedian: 'DEBT_ALL_STGP_EVAL_MDN (median student federal loan debt column in the Scorecard field-of-study file; STGP = Stafford and Grad PLUS by the Scorecard naming convention, which excludes Parent PLUS)',
     n: 'EARN_COUNT_WNE_4YR, else EARN_COUNT_WNE_1YR (null if suppressed)',
     completers: 'IPEDSCOUNT1',
   },
   shardRule: `unitid % ${SHARDS}, file name zero-padded to 2 digits`,
+  definitions: 'https://collegescorecard.ed.gov/data/glossary',
+  notes: 'Per the Scorecard glossary, field-of-study earnings cover individuals who received federal financial aid, completed the award, and were working and not enrolled in the year measured; the 4-year median is measured in the fourth full year after completion (pooled 2017-18 and 2018-19 award years, calendar years 2022 and 2023, inflation-adjusted to 2024 dollars). Values suppressed for privacy (PS) or unavailable (NA, NULL) are dropped, not zero-filled.',
 };
 for (let i = 0; i < SHARDS; i++) {
   const name = String(i).padStart(2, '0') + '.json';

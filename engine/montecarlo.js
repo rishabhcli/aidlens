@@ -126,7 +126,7 @@ export function simulateOutcome({ summary, years = 4, program, nSims = 5000, see
     `RAP applies to the federal student loans only (Parent PLUS is not eligible); payment uses prior-year income, year 1 uses year-1 income, ${dependents} dependent(s). Interest not covered by the payment is waived and principal match is applied; balance after 30 years is forgiven (forgiven amounts may be taxable).`,
     `Tiered Standard applies to each borrower's federal balance separately (student, parent) with the term set by principal. Private loans (if any) are repaid over 10 years at an assumed ${R.private.aprPct}% APR that is a placeholder, not an official figure.`,
     `Monthly figures are the first-year total payment across all loans, including any Parent PLUS, compared with the graduate's gross income. Graduates are assumed to be employed full time every year; unemployment, graduate school, taxes and inflation are not modeled.`,
-    `Earnings are for graduates who were working and not enrolled, so the typical graduate of a program with many non-workers may look better than the whole class.`,
+    `Scorecard earnings cover graduates who received federal financial aid and were working and not enrolled in the year measured (4-year figure in 2024 dollars), so they leave out graduates with no earnings and graduates who paid without federal aid. Taxes and inflation after 2024 are not modeled.`,
   ];
 
   return {
