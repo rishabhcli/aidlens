@@ -1,0 +1,11 @@
+{
+  "school": "Prairie Valley University",
+  "costs": {"tuition": 9800, "fees": 1400, "housing": 9600, "food": 4400, "books": 1000, "transport": 700, "personal": 1800},
+  "items": [
+    {"label": "Prairie Valley Grant", "amount": 3500, "period": "semester"},
+    {"label": "Federal Pell Grant", "amount": 1850, "period": "semester"},
+    {"label": "Federal Direct Subsidized Loan", "amount": 1750, "period": "semester"},
+    {"label": "Federal Direct Unsubsidized Loan", "amount": 1000, "period": "semester"},
+    {"label": "Federal Work-Study", "amount": 1500, "period": "semester"}
+  ]
+}

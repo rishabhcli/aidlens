@@ -1,0 +1,10 @@
+{
+  "school": "Northgate College of the Arts",
+  "costs": {"tuition": 41800, "fees": 1450},
+  "items": [
+    {"label": "Northgate Merit Award", "amount": 16000, "period": "year"},
+    {"label": "Northgate Need Grant", "amount": 6500, "period": "year"},
+    {"label": "Federal Direct Subsidized Loan", "amount": 3500, "period": "year"},
+    {"label": "Federal Direct Unsubsidized Loan", "amount": 2000, "period": "year"}
+  ]
+}
