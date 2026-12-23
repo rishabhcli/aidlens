@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AidLens: what does this award letter really cost?</title>
+  <meta name="description" content="Paste a college financial aid award letter. AidLens separates free money from loans and runs the repayment math on official College Scorecard earnings data.">
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="AidLens home">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 23 23" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span>AidLens</span>
+      </a>
+      <nav class="tabs" aria-label="Views">
+        <button id="tab-analyze" class="tab on" type="button" aria-pressed="true">Analyze a letter</button>
+        <button id="tab-compare" class="tab" type="button" aria-pressed="false">Compare letters <span id="cmp-count" class="count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <section id="view-analyze">
+      <div class="lede">
+        <h1>What will this award letter really cost?</h1>
+        <p>Paste an award letter. AidLens separates free money from loans, adds the costs the letter leaves out, and simulates repayment using College Scorecard earnings for the school and major you pick.</p>
+      </div>
+
+      <section class="card" id="step-letter" aria-labelledby="h-letter">
+        <h2 id="h-letter"><span class="n">1</span> The letter</h2>
+        <div class="row gap wrap-row">
+          <span class="muted">Try a synthetic sample:</span>
+          <button class="chip-btn" type="button" data-sample="a">Letter A: Parent PLUS under "Your Award"</button>
+          <button class="chip-btn" type="button" data-sample="b">Letter B: direct costs only</button>
+          <button class="chip-btn" type="button" data-sample="c">Letter C: semester amounts and work-study</button>
+        </div>
+        <label class="field" for="letter-text">Letter text</label>
+        <textarea id="letter-text" rows="11" spellcheck="false" placeholder="Paste the text of your award letter here. Copy it out of the PDF or email. Nothing is uploaded unless you enter a model key below."></textarea>
+
+        <details class="key-box">
+          <summary>Optional: use a live language model</summary>
+          <p class="muted small">Enter a key for an OpenAI-compatible endpoint (default: ASI:One, model asi1-mini). The key stays in this tab's sessionStorage and goes only to the endpoint below. Without a key, samples use the saved model output and pasted text uses the rule-based reader.</p>
+          <div class="grid3">
+            <div><label class="field" for="llm-key">API key</label><input id="llm-key" type="password" autocomplete="off" placeholder="paste key"></div>
+            <div><label class="field" for="llm-model">Model</label><input id="llm-model" type="text" value="asi1-mini"></div>
+            <div><label class="field" for="llm-endpoint">Endpoint</label><input id="llm-endpoint" type="text" value="https://api.asi1.ai/v1/chat/completions"></div>
+          </div>
+          <label class="check"><input id="rules-only" type="checkbox"> Rule-based reader only (never call a model)</label>
+        </details>
+
+        <div class="row gap">
+          <button id="btn-extract" class="primary" type="button">Read the letter</button>
+          <span id="extract-status" class="muted" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="card" id="step-confirm" aria-labelledby="h-confirm" hidden>
+        <h2 id="h-confirm"><span class="n">2</span> Check what was read</h2>
+        <p id="path-note" class="pathnote"></p>
+        <div class="grid2">
+          <div><label class="field" for="school-name">School name on the letter</label><input id="school-name" type="text"></div>
+        </div>
+        <h3>Aid lines</h3>
+        <div class="tablewrap">
+          <table id="items" class="items">
+            <thead><tr><th>Line on the letter</th><th class="num">Amount</th><th>Period</th><th>What it is</th><th class="num">Per year</th><th>Check</th><th><span class="sr">Remove</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button id="add-item" class="ghost" type="button">Add a line</button>
+
+        <h3>Yearly costs the letter shows</h3>
+        <p class="muted small">Leave blank what the letter does not list. Missing housing, food, books or travel is flagged in the results.</p>
+        <div id="costs" class="costs"></div>
+        <p class="muted small">Per-year amounts convert semesters to two per year and quarters to three. Every row is editable; fix anything that is wrong before continuing.</p>
+      </section>
+
+      <section class="card" id="step-school" aria-labelledby="h-school" hidden>
+        <h2 id="h-school"><span class="n">3</span> School and major</h2>
+        <div class="grid2">
+          <div>
+            <label class="field" for="school-q">Search for the school</label>
+            <input id="school-q" type="search" autocomplete="off" placeholder="Start typing a school name">
+            <ul id="school-results" class="results-list" role="listbox" aria-label="Matching schools" hidden></ul>
+            <p id="school-picked" class="muted small"></p>
+          </div>
+          <div>
+            <label class="field" for="major">Major (bachelor's programs with published earnings)</label>
+            <select id="major" disabled><option>Pick a school first</option></select>
+            <p id="major-note" class="muted small"></p>
+          </div>
+        </div>
+        <div class="row gap">
+          <button id="btn-run" class="primary" type="button" disabled>Show what it will really cost</button>
+          <span id="run-status" class="muted" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section id="results" hidden aria-labelledby="h-results"></section>
+    </section>
+
+    <section id="view-compare" hidden>
+      <div class="lede">
+        <h1>Compare up to three letters</h1>
+        <p>Analyze a letter, then choose "Add to compare". Offers are lined up on net price, loans and what repayment looks like.</p>
+      </div>
+      <div id="compare-body"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>AidLens is an estimate, not financial advice.</strong> The reader can misread a letter, so confirm every line. Earnings come from College Scorecard field-of-study medians and describe past graduates, not you. Loan terms come from studentaid.gov. Sample letters are synthetic and use fictional schools.</p>
+      <p class="muted small">Language models only read the letter text into the table above. All dollar math runs in your browser from the numbers you confirm, with fixed rules and a seeded simulation.</p>
+    </div>
+  </footer>
+  <script type="module" src="web/app.js"></script>
+</body>
+</html>
