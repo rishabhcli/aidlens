@@ -112,6 +112,20 @@
     </section>
   </main>
 
+  <section class="wrap ai-note" aria-labelledby="h-ai">
+    <div class="card">
+      <h2 id="h-ai">How AI is used here, and where it stops</h2>
+      <ul class="plain">
+        <li>A language model has one job: turning the letter text into table rows (school, cost lines, aid lines). It does no dollar math and gives no advice.</li>
+        <li>Every aid amount the model returns has to match a number printed in the letter. If the reply is malformed, fails, or contains an amount that is not in the letter, the page falls back to a rule-based reader and says so.</li>
+        <li>You confirm or edit every row before any calculation runs. The "What it is" column comes from fixed keyword rules, not from the model, and you can override it.</li>
+        <li>All figures come from deterministic code in <code>engine/</code> using published loan terms and College Scorecard data. Each result shows its source.</li>
+        <li>Without a key, nothing leaves your browser. With a key, the letter text goes to the endpoint shown in the form, and the key is held in this tab's sessionStorage only.</li>
+        <li>Limits: the reader has been tried on three synthetic letters. Real letters vary a lot, so expect to fix rows.</li>
+      </ul>
+    </div>
+  </section>
+
   <footer class="foot">
     <div class="wrap">
       <p><strong>AidLens is an estimate, not financial advice.</strong> The reader can misread a letter, so confirm every line. Earnings come from College Scorecard field-of-study medians and describe past graduates, not you. Loan terms come from studentaid.gov. Sample letters are synthetic and use fictional schools.</p>

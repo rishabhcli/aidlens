@@ -95,6 +95,7 @@ function bindStatic() {
   });
   $('#school-name').addEventListener('input', (e) => { state.school = e.target.value; });
   $('#school-q').addEventListener('input', debounce(onSchoolSearch, 160));
+  $('#school-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const li = $('#school-results li[data-i]'); if (li) li.click(); } });
   $('#major').addEventListener('change', onMajor);
   $('#btn-run').addEventListener('click', onRun);
 }
