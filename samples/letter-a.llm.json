@@ -1,0 +1,49 @@
+{
+  "source": "llm",
+  "model": "asi1-mini",
+  "endpoint": "api.asi1.ai",
+  "date": "2026-12-23",
+  "school": "LAKESHORE STATE UNIVERSITY",
+  "costs": {
+    "tuition": 14200,
+    "fees": 1300,
+    "housing": 11800,
+    "food": 5200,
+    "books": 1100,
+    "transport": 900,
+    "personal": 2000
+  },
+  "items": [
+    {
+      "label": "Lakeshore Presidential Scholarship",
+      "amount": 8000,
+      "period": "year",
+      "llmKind": "scholarship"
+    },
+    {
+      "label": "Federal Pell Grant",
+      "amount": 3000,
+      "period": "year",
+      "llmKind": "grant"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 3500,
+      "period": "year",
+      "llmKind": "loan_sub"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 2000,
+      "period": "year",
+      "llmKind": "loan_unsub"
+    },
+    {
+      "label": "Parent PLUS Loan (Federal Direct)",
+      "amount": 12000,
+      "period": "year",
+      "llmKind": "loan_parent_plus"
+    }
+  ],
+  "confidence": 0.95
+}

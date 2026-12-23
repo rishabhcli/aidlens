@@ -1,0 +1,49 @@
+{
+  "source": "llm",
+  "model": "asi1-mini",
+  "endpoint": "api.asi1.ai",
+  "date": "2026-12-23",
+  "school": "PRAIRIE VALLEY UNIVERSITY",
+  "costs": {
+    "tuition": 9800,
+    "fees": 1400,
+    "housing": 9600,
+    "food": 4400,
+    "books": 1000,
+    "transport": 700,
+    "personal": 1800
+  },
+  "items": [
+    {
+      "label": "Prairie Valley Grant",
+      "amount": 3500,
+      "period": "semester",
+      "llmKind": "grant"
+    },
+    {
+      "label": "Federal Pell Grant",
+      "amount": 1850,
+      "period": "semester",
+      "llmKind": "grant"
+    },
+    {
+      "label": "Federal Direct Subsidized Loan",
+      "amount": 1750,
+      "period": "semester",
+      "llmKind": "loan_sub"
+    },
+    {
+      "label": "Federal Direct Unsubsidized Loan",
+      "amount": 1000,
+      "period": "semester",
+      "llmKind": "loan_unsub"
+    },
+    {
+      "label": "Federal Work-Study",
+      "amount": 1500,
+      "period": "semester",
+      "llmKind": "work_study"
+    }
+  ],
+  "confidence": 0.95
+}
