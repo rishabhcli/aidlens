@@ -3,35 +3,129 @@
   "corroboratedBy": [
     "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-04/interest-rates-federal-direct-loans-first-disbursed-between-july-1-2026-and-june-30-2027",
     "https://www.govinfo.gov/content/pkg/FR-2026-09-10/html/2026-18493.htm",
-    "https://studentaid.gov/understand-aid/types/loans/plus/parent"
+    "https://studentaid.gov/understand-aid/types/loans/plus/parent",
+    "https://studentaid.gov/understand-aid/types/loans/subsidized-unsubsidized",
+    "https://studentaid.gov/manage-loans/repayment",
+    "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits"
   ],
   "retrieved": "2026-12-22",
   "awardYear": "2026-27",
   "appliesTo": "Direct Loans first disbursed on or after 2026-07-01 and before 2027-07-01",
   "rateType": "fixed for the life of the loan",
-  "treasury10yrHighYieldPct": { "value": 4.468, "auctionDate": "2026-05-12", "verified": true },
+  "treasury10yrHighYieldPct": {
+    "value": 4.468,
+    "auctionDate": "2026-05-12",
+    "verified": true
+  },
   "interest": {
-    "undergradSubsidized":   { "aprPct": 6.52, "addOnPct": 2.05, "maxRatePct": 8.25,  "verified": true },
-    "undergradUnsubsidized": { "aprPct": 6.52, "addOnPct": 2.05, "maxRatePct": 8.25,  "verified": true },
-    "parentPlus":            { "aprPct": 9.07, "addOnPct": 4.60, "maxRatePct": 10.50, "verified": true },
-    "gradUnsubsidized":      { "aprPct": 8.07, "addOnPct": 3.60, "maxRatePct": 9.50,  "verified": true },
-    "gradPlus":              { "aprPct": 9.07, "addOnPct": 4.60, "maxRatePct": 10.50, "verified": true }
+    "undergradSubsidized": {
+      "aprPct": 6.52,
+      "addOnPct": 2.05,
+      "maxRatePct": 8.25,
+      "verified": true
+    },
+    "undergradUnsubsidized": {
+      "aprPct": 6.52,
+      "addOnPct": 2.05,
+      "maxRatePct": 8.25,
+      "verified": true
+    },
+    "parentPlus": {
+      "aprPct": 9.07,
+      "addOnPct": 4.6,
+      "maxRatePct": 10.5,
+      "verified": true
+    },
+    "gradUnsubsidized": {
+      "aprPct": 8.07,
+      "addOnPct": 3.6,
+      "maxRatePct": 9.5,
+      "verified": true
+    },
+    "gradPlus": {
+      "aprPct": 9.07,
+      "addOnPct": 4.6,
+      "maxRatePct": 10.5,
+      "verified": true
+    }
   },
   "originationFeePct": {
-    "subsidized":   { "value": 1.057, "appliesTo": "first disbursed on or after 2020-10-01 and before 2027-10-01", "verified": true },
-    "unsubsidized": { "value": 1.057, "appliesTo": "first disbursed on or after 2020-10-01 and before 2027-10-01", "verified": true },
-    "parentPlus":   { "value": 4.228, "appliesTo": "first disbursed on or after 2020-10-01", "verified": true }
+    "subsidized": {
+      "value": 1.057,
+      "appliesTo": "first disbursed on or after 2020-10-01 and before 2027-10-01",
+      "verified": true
+    },
+    "unsubsidized": {
+      "value": 1.057,
+      "appliesTo": "first disbursed on or after 2020-10-01 and before 2027-10-01",
+      "verified": true
+    },
+    "parentPlus": {
+      "value": 4.228,
+      "appliesTo": "first disbursed on or after 2020-10-01",
+      "verified": true
+    }
   },
   "interestWhileInSchool": {
-    "subsidized": "not charged to the borrower while enrolled at least half time (Direct Subsidized Loan)",
-    "unsubsidized": "accrues from disbursement",
-    "parentPlus": "accrues from disbursement",
+    "subsidized": "Department of Education pays the interest while enrolled at least half-time and during the 6-month grace period (studentaid.gov).",
+    "unsubsidized": "Interest accrues from the first disbursement, including in school and in the 6-month grace period.",
+    "parentPlus": "Interest accrues from disbursement.",
+    "graceMonths": {
+      "subsidized": 6,
+      "unsubsidized": 6,
+      "parentPlus": 0,
+      "verified": true,
+      "note": "studentaid.gov: Direct Subsidized and Unsubsidized Loans have a 6-month grace period; PLUS loans go into repayment once fully disbursed."
+    },
+    "capitalization": "studentaid.gov: interest that accrues in school and in the grace period is added to the outstanding balance but not capitalized for Direct Loans held by the Department.",
     "verified": true,
-    "note": "Engine models in-school accrual for unsubsidized and PLUS as simple interest on each year's disbursement, capitalized when repayment starts; the post-graduation grace period is not modeled."
+    "modelNote": "Engine accrues simple interest on each year disbursement, adds the accrued interest to the balance owed at repayment start, and then amortizes that total at the loan rate. That slightly overstates later interest because accrued interest is treated as if it earned interest."
   },
   "private": {
-    "defaultAprPct": 9.0,
+    "defaultAprPct": 9,
     "verified": false,
     "note": "Assumption only: private loan rates vary by lender and credit. AidLens uses this placeholder unless the user supplies a rate. Not from an official page."
+  },
+  "loanLimits": {
+    "retrieved": "2026-12-22",
+    "verified": true,
+    "dependentUndergrad": {
+      "annualTotal": {
+        "year1": 5500,
+        "year2": 6500,
+        "year3plus": 7500
+      },
+      "annualMaxSubsidized": {
+        "year1": 3500,
+        "year2": 4500,
+        "year3plus": 5500
+      },
+      "aggregateTotal": 31000,
+      "aggregateMaxSubsidized": 23000
+    },
+    "independentUndergrad": {
+      "annualTotal": {
+        "year1": 9500,
+        "year2": 10500,
+        "year3plus": 12500
+      },
+      "annualMaxSubsidized": {
+        "year1": 3500,
+        "year2": 4500,
+        "year3plus": 5500
+      },
+      "aggregateTotal": 57500,
+      "aggregateMaxSubsidized": 23000
+    },
+    "parentPlus": {
+      "annualPerDependentStudent": 20000,
+      "aggregatePerDependentStudent": 65000,
+      "note": "For academic years beginning on or after 2026-07-01, outside the limited interim exception."
+    },
+    "sources": [
+      "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol8/ch4-annual-aggregate-and-lifetime-loan-limits",
+      "https://studentaid.gov/understand-aid/types/loans/plus/parent",
+      "https://www.congress.gov/crs-product/IF12267"
+    ]
   }
 }
