@@ -12,7 +12,7 @@ if (!apiKey) {
 }
 const model = process.env.ASI1_MODEL || DEFAULT_MODEL;
 const endpoint = process.env.ASI1_ENDPOINT || DEFAULT_ENDPOINT;
-const date = new Date().toISOString().slice(0, 10);
+const date = new Date().toLocaleDateString("en-CA");
 let failed = 0;
 
 for (const id of ['a', 'b', 'c']) {

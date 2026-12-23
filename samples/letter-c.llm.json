@@ -2,7 +2,7 @@
   "source": "llm",
   "model": "asi1-mini",
   "endpoint": "api.asi1.ai",
-  "date": "2026-12-23",
+  "date": "2026-12-22",
   "school": "PRAIRIE VALLEY UNIVERSITY",
   "costs": {
     "tuition": 9800,
