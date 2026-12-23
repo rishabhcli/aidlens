@@ -1,0 +1,18 @@
+{
+ "source": {
+  "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip",
+  "columns": [
+   "PCT25_EARN_WNE_P6",
+   "PCT75_EARN_WNE_P6",
+   "PCT25_EARN_WNE_P10",
+   "PCT75_EARN_WNE_P10"
+  ],
+  "filter": "PREDDEG == 3 (predominantly bachelor's) institutions with numeric percentiles"
+ },
+ "retrieved": "2026-12-22",
+ "method": "Per institution sigma = ln(P75/P25) / (2 * 0.67449), the lognormal sigma implied by the interquartile range of earnings. Value below is the median of those sigmas across institutions. Institution-level figures cover all students who entered, completers and non-completers, so they likely overstate the spread among graduates.",
+ "sigmaP6": 0.5543,
+ "nP6": 1781,
+ "sigmaP10": 0.5777,
+ "nP10": 1785
+}
