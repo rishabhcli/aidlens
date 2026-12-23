@@ -237,13 +237,13 @@ function renderItems() {
     const tr = document.createElement('tr');
     const cells = rowCells(i);
     tr.innerHTML = `
-      <td><input type="text" value="${esc(it.label)}" aria-label="Line label" data-f="label"></td>
-      <td class="num"><input type="number" min="0" step="1" value="${esc(it.amount)}" aria-label="Amount" data-f="amount"></td>
-      <td><select aria-label="Period" data-f="period">${Object.entries(PERIOD_LABEL).map(([k, v]) => `<option value="${k}" ${k === it.period ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
-      <td><div class="kindcell">${cells.kind}</div>
+      <td data-label="Line on the letter"><input type="text" value="${esc(it.label)}" aria-label="Line label" data-f="label"></td>
+      <td class="num" data-label="Amount"><input type="number" min="0" step="1" value="${esc(it.amount)}" aria-label="Amount" data-f="amount"></td>
+      <td data-label="Period"><select aria-label="Period" data-f="period">${Object.entries(PERIOD_LABEL).map(([k, v]) => `<option value="${k}" ${k === it.period ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
+      <td data-label="What it is"><div class="kindcell">${cells.kind}</div>
         <select aria-label="Override what this is" data-f="kind" class="kindsel"><option value="">Detected kind</option>${Object.entries(KIND_LABEL).map(([k, v]) => `<option value="${k}" ${it.kind === k ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
-      <td class="num annual">${cells.annual}</td>
-      <td class="confcell">${cells.conf}</td>
+      <td class="num annual" data-label="Per year">${cells.annual}</td>
+      <td class="confcell" data-label="Check">${cells.conf}</td>
       <td><button class="xbtn" type="button" aria-label="Remove this line" data-rm="1">&times;</button></td>`;
     tr.addEventListener('input', (e) => {
       const f = e.target.dataset.f;
@@ -533,22 +533,22 @@ function renderCompare() {
     ['Share over 10% of income, RAP', (r) => r.shareRap, 'low', pct],
     ['Warnings', (r) => (r.summary.warnings || []).length, 'low', (v) => String(v)],
   ];
-  const head = `<tr><th></th>${A.map((a, i) => `<th>${esc(a.label)}<br><span class="muted small">${esc(a.r.college.name)}</span><br><button class="ghost" type="button" data-rm="${i}">Remove</button></th>`).join('')}</tr>`;
+  const head = `<tr><th></th>${A.map((a, i) => `<th><span class="cmp-name">${esc(a.r.letterName)}</span><span class="muted small cmp-sub">${esc(a.r.programTitle)}<br>${esc(a.r.college.name)}</span><button class="ghost" type="button" data-rm="${i}">Remove</button></th>`).join('')}</tr>`;
   let inPrice = false;
   const trs = rows.map((row) => {
     if (row[0] === 'section') inPrice = row[1] === 'Price';
     if (row[0] === 'section') return `<tr class="section"><td colspan="${A.length + 1}">${row[1]}</td></tr>`;
     const [label, get, best, fmt = usd] = row;
     const vals = A.map((a) => get(a.r));
-    let bi = -1;
+    let bis = [];
     const incomplete = A.some((a) => missingCosts(a.r).length);
     if (best && A.length > 1 && !(inPrice && incomplete)) {
       const target = best === 'low' ? Math.min(...vals) : Math.max(...vals);
-      if (vals.filter((v) => v === target).length === 1) bi = vals.indexOf(target);
+      if (vals.some((v) => v !== target)) bis = vals.map((v, i) => (v === target ? i : -1)).filter((i) => i >= 0);
     }
-    return `<tr><td>${label}</td>${vals.map((v, i) => `<td class="${i === bi ? 'best' : ''}">${fmt(v)}</td>`).join('')}</tr>`;
+    return `<tr><td>${label}</td>${vals.map((v, i) => `<td class="${bis.includes(i) ? 'best' : ''}">${fmt(v)}</td>`).join('')}</tr>`;
   }).join('');
-  body.innerHTML = `<div class="tablewrap"><table class="cmp"><thead>${head}</thead><tbody>${trs}</tbody></table></div>${A.some((x) => missingCosts(x.r).length) ? '<p class="callout">At least one letter leaves out cost lines, so the price rows are not ranked. A letter that lists fewer costs looks cheaper than it is. Add the missing costs in step 2 and analyze it again to compare fairly.</p>' : ''}<p class="muted small">Green marks the lowest borrowing, payment or share over 10% (or the most free money) when one letter clearly leads.</p>`;
+  body.innerHTML = `${A.some((x) => missingCosts(x.r).length) ? '<p class="callout">At least one letter leaves out cost lines, so the price rows are not ranked. A letter that lists fewer costs looks cheaper than it is. Add the missing costs in step 2 and analyze it again to compare fairly.</p>' : ''}<div class="tablewrap"><table class="cmp"><thead>${head}</thead><tbody>${trs}</tbody></table></div><p class="muted small">Green marks the lowest borrowing, payment or share over 10% (or the most free money) when one letter clearly leads.</p>`;
   $$('[data-rm]', body).forEach((b) => b.addEventListener('click', () => {
     state.analyses.splice(Number(b.dataset.rm), 1);
     $('#cmp-count').textContent = state.analyses.length;
