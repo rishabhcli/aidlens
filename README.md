@@ -2,7 +2,7 @@
 
 Paste a college financial aid letter and see what it will cost you, loans included.
 
-Live demo: https://rishabhcli.github.io/aidlens/
+Live demo: https://aidlens-demo.netlify.app
 
 ## Why
 
