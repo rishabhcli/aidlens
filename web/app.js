@@ -362,14 +362,14 @@ function renderResults(r) {
         <p class="sub muted">Cost of attendance (${usd(s.coa)}) minus free money (${usd(s.giftAid)}). ${usd(r.loansTotal)} of the rest is borrowed.</p>
         ${srcLine('engine/aid.js summarizeLetter. Loans and work-study are not free money, so they are not subtracted.')}</div>
     </div>
-    ${missing.length ? `<p class="callout">This letter lists no ${missing.map((k) => COST_LABEL[k].toLowerCase()).join(', ')}. The true net price above only covers the cost lines that were entered, so the real figure is higher. Add those costs in step 2 and run again.</p>` : ''}
+    ${missing.length ? `<p class="callout">This letter lists no ${listJoin(missing.map((k) => COST_LABEL[k].toLowerCase()))}. The true net price above only covers the cost lines that were entered, so the real figure is higher. Add those costs in step 2 and run again.</p>` : ''}
 
     <div class="metrics">
       <div class="metric"><p class="lab">Cash gap after gift aid and loans</p><p class="val">${usd(s.cashGap)}</p>${srcLine('Cost of attendance minus gift aid minus all loans, never below zero. Work-study is left out because it has to be earned. engine/aid.js.')}</div>
       <div class="metric"><p class="lab">Debt when repayment starts</p><p class="val">${noLoans ? '$0' : usd(r.balance)}</p><p class="sub muted">${esc(r.loanBreakdown)}</p>${srcLine(noLoans ? 'No loans were found on this letter.' : `Borrowed ${usd(r.borrowed)} over 4 years plus ${usd(r.interestAdded)} interest that builds up before repayment (${esc(r.aprNote)}). engine/loans.js balanceAtRepayment, rates from data/rates.json.`)}</div>
-      <div class="metric"><p class="lab">Typical earnings used</p><p class="val">${usd(r.income.year1Median)} / ${usd(r.income.year4Median)}</p><p class="sub muted">year 1 / year 4 after graduating</p>${srcLine('Median earnings for ' + esc(r.programTitle) + ' graduates, College Scorecard (' + (r.program.n ? r.program.n + ' graduates' : 'count suppressed') + ').')}</div>
+      <div class="metric"><p class="lab">Typical earnings used</p><p class="val sm">${usd(r.income.year1Median)} / ${usd(r.income.year4Median)}</p><p class="sub muted">year 1 / year 4 after graduating</p>${srcLine('Median earnings for ' + esc(r.programTitle) + ' graduates, College Scorecard (' + (r.program.n ? r.program.n + ' graduates' : 'count suppressed') + ').')}</div>
       <div class="metric"><p class="lab">Monthly payment, standard plan</p><p class="val">${noLoans ? '$0' : usd(r.stdMonthly)}</p><p class="sub muted">Over 10% of income in ${pct(r.shareStd)} of outcomes</p>${srcLine(`Tiered Standard on each borrower's federal balance, with Parent PLUS included. Term ${r.std.termYearsStudent || 0} yr (student)${r.std.termYearsParentPlus ? ', ' + r.std.termYearsParentPlus + ' yr (parent)' : ''}. engine/loans.js.`)}</div>
-      <div class="metric"><p class="lab">Monthly payment, RAP (median / worst 10%)</p><p class="val">${noLoans ? '$0' : usd(r.rapMonthly) + ' / ' + usd(r.sim.p90Monthly)}</p><p class="sub muted">Over 10% of income in ${pct(r.shareRap)} of outcomes</p>${srcLine('Repayment Assistance Plan for federal student loans (Parent PLUS is not eligible, so its standard payment is added). First-year payment across ' + Number(r.nSims).toLocaleString() + ' simulated graduates. engine/montecarlo.js.')}</div>
+      <div class="metric"><p class="lab">Monthly payment, RAP (median / worst 10%)</p><p class="val sm">${noLoans ? '$0' : usd(r.rapMonthly) + ' / ' + usd(r.sim.p90Monthly)}</p><p class="sub muted">Over 10% of income in ${pct(r.shareRap)} of outcomes</p>${srcLine('Repayment Assistance Plan for federal student loans (Parent PLUS is not eligible, so its standard payment is added). First-year payment across ' + Number(r.nSims).toLocaleString() + ' simulated graduates. engine/montecarlo.js.')}</div>
       <div class="metric"><p class="lab">RAP: balance forgiven</p><p class="val">${noLoans ? 'n/a' : pct(r.rapPlan.shareWithForgiveness)}</p><p class="sub muted">of outcomes where RAP forgives a remaining balance</p>${srcLine('RAP rules from data/rap.json (34 CFR 685.209), applied month by month in engine/loans.js simulateRepayment.')}</div>
     </div>
 
@@ -388,7 +388,7 @@ function renderResults(r) {
 
     <div class="card">
       <h2>Warnings in plain words</h2>
-      <ul class="warnlist">${warn.length ? warn.map((w) => `<li><span class="code">${esc(w.code)}</span>${esc(plainWarning(w))}</li>`).join('') : '<li class="ok">No warnings from the checks. Still confirm every line against your letter.</li>'}</ul>
+      <ul class="warnlist">${warn.length ? warn.map((w) => `<li><span class="code">${esc(WARNING_TITLE[w.code] || w.code)}</span>${esc(plainWarning(w))}</li>`).join('') : '<li class="ok">No warnings from the checks. Still confirm every line against your letter.</li>'}</ul>
     </div>
 
     <div class="card assump">
@@ -409,14 +409,19 @@ function renderResults(r) {
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-const WARNING_TEXT = {
-  PLUS_COUNTED_AS_AID: 'A Parent PLUS loan is listed with your aid. It is a loan your parent must repay with interest, so it is not free money and is not counted as aid here.',
-  MISSING_INDIRECT_COSTS: 'The letter shows only what the school bills. Housing, food, books and travel are missing, so the real yearly cost is higher than the letter makes it look.',
-  LOAN_LABELED_AS_AWARD: 'A loan sits under a heading like "Your Award". Loans are borrowed money that must be paid back.',
-  WORK_STUDY_NOT_GUARANTEED: 'Work-study is a chance to earn money at a campus job. You have to find the job and work the hours, and it is not taken off your bill.',
-  UNKNOWN_ITEM: 'At least one line could not be identified. Set what it is in the table above and run again.',
+const missingCosts = (r) => ['housing', 'food', 'books', 'transport'].filter((k) => !(r.summary.costs?.[k] > 0)).map((k) => COST_LABEL[k].toLowerCase());
+const WARNING_TITLE = {
+  PLUS_COUNTED_AS_AID: "Parent PLUS is a loan, not aid",
+  MISSING_INDIRECT_COSTS: "Costs missing from the letter",
+  LOAN_LABELED_AS_AWARD: "A loan is labeled like an award",
+  WORK_STUDY_NOT_GUARANTEED: "Work-study is not money on your bill",
+  UNKNOWN_ITEM: "A line could not be identified",
 };
-function plainWarning(w) { return WARNING_TEXT[w.code] ? WARNING_TEXT[w.code] + (w.message && !WARNING_TEXT[w.code].includes(w.message) ? ' (' + w.message + ')' : '') : w.message; }
+const WARNING_FALLBACK = {
+  UNKNOWN_ITEM: "Set what the line is in the table above and run again.",
+};
+function plainWarning(w) { return w.message || WARNING_FALLBACK[w.code] || w.code; }
+const listJoin = (xs) => (xs.length > 1 ? xs.slice(0, -1).join(", ") + " or " + xs[xs.length - 1] : xs[0] || "");
 
 function breakdownRows(r) {
   const s = r.summary;
@@ -509,10 +514,12 @@ function renderCompare() {
   if (!A.length) { body.innerHTML = '<div class="empty">Nothing here yet. Analyze a letter and choose "Add to compare".</div>'; return; }
   const rows = [
     ['section', 'Price'],
-    ['Direct cost billed by the school', (r) => r.summary.directCost, 'low'],
+    ['Tuition, fees, housing and food', (r) => r.summary.directCost, 'low'],
+    ['Cost lines missing from the letter', (r) => missingCosts(r), null, (v) => (v.length ? listJoin(v) : 'none')],
     ['Full cost of attendance', (r) => r.summary.coa, 'low'],
     ['Free money (grants and scholarships)', (r) => r.summary.giftAid, 'high'],
     ['True net price per year', (r) => r.summary.netPrice, 'low'],
+    ['Work-study offered (earned, not on the bill)', (r) => r.summary.workStudy, null],
     ['What the letter implies you owe', (r) => r.letterImplied, null],
     ['Cash gap per year', (r) => r.summary.cashGap, 'low'],
     ['section', 'Borrowing'],
@@ -527,18 +534,21 @@ function renderCompare() {
     ['Warnings', (r) => (r.summary.warnings || []).length, 'low', (v) => String(v)],
   ];
   const head = `<tr><th></th>${A.map((a, i) => `<th>${esc(a.label)}<br><span class="muted small">${esc(a.r.college.name)}</span><br><button class="ghost" type="button" data-rm="${i}">Remove</button></th>`).join('')}</tr>`;
+  let inPrice = false;
   const trs = rows.map((row) => {
+    if (row[0] === 'section') inPrice = row[1] === 'Price';
     if (row[0] === 'section') return `<tr class="section"><td colspan="${A.length + 1}">${row[1]}</td></tr>`;
     const [label, get, best, fmt = usd] = row;
     const vals = A.map((a) => get(a.r));
     let bi = -1;
-    if (best && A.length > 1) {
+    const incomplete = A.some((a) => missingCosts(a.r).length);
+    if (best && A.length > 1 && !(inPrice && incomplete)) {
       const target = best === 'low' ? Math.min(...vals) : Math.max(...vals);
       if (vals.filter((v) => v === target).length === 1) bi = vals.indexOf(target);
     }
     return `<tr><td>${label}</td>${vals.map((v, i) => `<td class="${i === bi ? 'best' : ''}">${fmt(v)}</td>`).join('')}</tr>`;
   }).join('');
-  body.innerHTML = `<div class="tablewrap"><table class="cmp"><thead>${head}</thead><tbody>${trs}</tbody></table></div><p class="muted small">Green marks the lowest price, borrowing or payment (or the most free money) when one letter clearly leads. The letter-implied figure is shown without a winner because it leaves costs out.</p>`;
+  body.innerHTML = `<div class="tablewrap"><table class="cmp"><thead>${head}</thead><tbody>${trs}</tbody></table></div>${A.some((x) => missingCosts(x.r).length) ? '<p class="callout">At least one letter leaves out cost lines, so the price rows are not ranked. A letter that lists fewer costs looks cheaper than it is. Add the missing costs in step 2 and analyze it again to compare fairly.</p>' : ''}<p class="muted small">Green marks the lowest borrowing, payment or share over 10% (or the most free money) when one letter clearly leads.</p>`;
   $$('[data-rm]', body).forEach((b) => b.addEventListener('click', () => {
     state.analyses.splice(Number(b.dataset.rm), 1);
     $('#cmp-count').textContent = state.analyses.length;
