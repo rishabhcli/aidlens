@@ -49,6 +49,7 @@ async function analyze(eng, letter, program) {
     aprNote: `${d.weightedAprPct ?? 0}% weighted APR`,
     std: sim.plans.standard, rapPlan: sim.plans.rap,
     stdMonthly: sim.plans.standard.medianMonthly,
+    parentPlusMonthly: sim.plans.standard.parentPlusMonthly || 0,
     rapMonthly: sim.plans.rap.medianMonthly,
     shareStd: sim.plans.standard.shareOver10pctIncome,
     shareRap: sim.plans.rap.shareOver10pctIncome,

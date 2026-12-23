@@ -59,7 +59,7 @@ export function medianIncomePath(program, years = YEARS_MODELED, opts = {}) {
  *  program  : {earn1yr, earn4yr, title?} from getPrograms().
  *  plan     : 'standard' (default, Tiered Standard) or 'rap' decides which plan the top-level numbers describe; both are always returned in `plans`.
  * Returns {debt, medianMonthly, p90Monthly, shareOver10pctIncome, histogram:[{x, n}], assumptions:[...], ...}.
- * Monthly figures are the first-year total payment on all loans (including Parent PLUS), in dollars. Under 'standard' the payment is fixed,
+ * Monthly figures are the first-year payment on the student's own loans (federal student + private), in dollars; Parent PLUS is returned separately as parentPlusMonthly. Under 'standard' the payment is fixed,
  * so p90Monthly equals medianMonthly; the spread shows up in the burden figures and in plans.rap.
  * histogram: x is the lower edge of a bin of first-year payment as a percent of gross income (see histogramUnit); histogramDollars is the same in dollars.
  */
@@ -77,8 +77,10 @@ export function simulateOutcome({ summary, years = 4, program, nSims = 5000, see
   const stdStudent = standardPlan(federalStudent, studentApr, { principal: principalStudent, rap });
   const stdPlus = standardPlan(bal.byType.parentPlus, R.parentPlus.aprPct, { principal: (annual.parentPlus || 0) * years, rap });
   const privMonthly = bal.byType.private > 0 ? monthlyPayment(bal.byType.private, R.private.aprPct, 10) : 0;
-  const fixedOther = stdPlus.monthly + privMonthly; // paid the same way under either plan
+  // The 10%-of-income test covers the student's own loans. Parent PLUS is the parent's debt, reported separately.
+  const fixedOther = privMonthly; // student's private loans, paid the same way under either plan
   const stdTotalMonthly = stdStudent.monthly + fixedOther;
+  const parentPlusMonthly = r2(stdPlus.monthly);
   const privTotalPaid = privMonthly * 120;
   const plusTotalPaid = stdPlus.totalPaid;
 
@@ -105,8 +107,8 @@ export function simulateOutcome({ summary, years = 4, program, nSims = 5000, see
     return { medianMonthly: r2(percentile(s, 0.5)), p10Monthly: r2(percentile(s, 0.1)), p90Monthly: r2(percentile(s, 0.9)), medianBurdenPct: r2(percentile(b, 0.5) * 100), p90BurdenPct: r2(percentile(b, 0.9) * 100), shareOver10pctIncome: Math.round((over / nSims) * 10000) / 10000, ...extra };
   };
   const plans = {
-    rap: stats(firstRap, burdenRap, nOverRap, { medianTotalPaid: r2(percentile(sortNum(totalRap), 0.5)), shareWithForgiveness: Math.round((nForgiven / nSims) * 10000) / 10000, medianForgiven: nForgiven ? r2(percentile(sortNum(forgivenRap), 0.5)) : 0, studentLoansOnRap: r2(federalStudent) }),
-    standard: stats(firstStd, burdenStd, nOverStd, { totalPaid: r2(stdStudent.totalPaid + stdPlus.totalPaid + privTotalPaid), termYearsStudent: stdStudent.years, termYearsParentPlus: stdPlus.years }),
+    rap: stats(firstRap, burdenRap, nOverRap, { medianTotalPaid: r2(percentile(sortNum(totalRap), 0.5)), shareWithForgiveness: Math.round((nForgiven / nSims) * 10000) / 10000, parentPlusMonthly, medianForgiven: nForgiven ? r2(percentile(sortNum(forgivenRap), 0.5)) : 0, studentLoansOnRap: r2(federalStudent) }),
+    standard: stats(firstStd, burdenStd, nOverStd, { totalPaid: r2(stdStudent.totalPaid + stdPlus.totalPaid + privTotalPaid), termYearsStudent: stdStudent.years, termYearsParentPlus: stdPlus.years, parentPlusMonthly }),
   };
   const chosen = plan === 'rap' ? firstRap : firstStd;
   const chosenBurden = (plan === 'rap' ? burdenRap : burdenStd).map((b) => b * 100);
@@ -125,15 +127,15 @@ export function simulateOutcome({ summary, years = 4, program, nSims = 5000, see
     `Rates and RAP rules come from data/rates.json and data/rap.json (studentaid.gov, 34 CFR 685.209 and 685.208).`,
     `RAP applies to the federal student loans only (Parent PLUS is not eligible); payment uses prior-year income, year 1 uses year-1 income, ${dependents} dependent(s). Interest not covered by the payment is waived and principal match is applied; balance after 30 years is forgiven (forgiven amounts may be taxable).`,
     `Tiered Standard applies to each borrower's federal balance separately (student, parent) with the term set by principal. Private loans (if any) are repaid over 10 years at an assumed ${R.private.aprPct}% APR that is a placeholder, not an official figure.`,
-    `Monthly figures are the first-year total payment across all loans, including any Parent PLUS, compared with the graduate's gross income. Graduates are assumed to be employed full time every year; unemployment, graduate school, taxes and inflation are not modeled.`,
+    `Monthly figures and the 10%-of-income test cover the student's own loans (federal student loans plus any private loans), compared with the graduate's gross income. Parent PLUS is borrowed and repaid by the parent, so its standard payment is shown separately and not counted against the graduate's income. Graduates are assumed to be employed full time every year; unemployment, graduate school, taxes and inflation are not modeled.`,
     `Scorecard earnings cover graduates who received federal financial aid and were working and not enrolled in the year measured (4-year figure in 2024 dollars), so they leave out graduates with no earnings and graduates who paid without federal aid. Taxes and inflation after 2024 are not modeled.`,
   ];
 
   return {
     debt: bal.balance, debtDetail: { principal: bal.principal, accruedInterest: bal.accruedInterest, feesTotal: bal.feesTotal, netProceeds: bal.netProceeds, byType: bal.byType, weightedAprPct: bal.weightedAprPct },
     plan: plan === 'rap' ? 'rap' : 'standard',
-    medianMonthly: top.medianMonthly, p90Monthly: top.p90Monthly, shareOver10pctIncome: top.shareOver10pctIncome,
-    histogram: hist, histogramUnit: 'percent of gross income (first-year total monthly payment x 12 / year-1 income x 100); x = lower edge of bin; last bin also holds values above the 99th percentile',
+    medianMonthly: top.medianMonthly, p90Monthly: top.p90Monthly, shareOver10pctIncome: top.shareOver10pctIncome, parentPlusMonthly,
+    histogram: hist, histogramUnit: 'percent of gross income (first-year monthly payment on the student loans only x 12 / year-1 income x 100); x = lower edge of bin; last bin also holds values above the 99th percentile',
     histogramDollars: histDollars,
     plans, income: { year1Median: Math.round(y1), year4Median: Math.round(medPath[3]), sigma },
     nSims, seed, assumptions,
